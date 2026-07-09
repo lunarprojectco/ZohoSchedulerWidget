@@ -31,10 +31,11 @@ Canonical plan files:
 - [docs/zoho-creator-status-se-workflow.md](docs/zoho-creator-status-se-workflow.md)
 - [docs/software-development-audit.md](docs/software-development-audit.md)
 - [docs/research/build-your-own-x-fold-in.md](docs/research/build-your-own-x-fold-in.md)
+- [docs/research/software-engineering-local-hosting-index.md](docs/research/software-engineering-local-hosting-index.md)
 
 ## Folded-In Reference
 
-The `build-your-own-x` repository is being used as a software-engineering reference for categories that matter here, especially web servers, Docker, command-line tools, databases, Git, Shell, and operating systems. The reference is documented in [docs/research/build-your-own-x-fold-in.md](docs/research/build-your-own-x-fold-in.md).
+The `build-your-own-x` repository is being used as a software-engineering reference for categories that matter here, especially web servers, Docker, command-line tools, databases, Git, Shell, operating systems, and local hosting discipline. The reference is documented in [docs/research/build-your-own-x-fold-in.md](docs/research/build-your-own-x-fold-in.md) and [docs/research/software-engineering-local-hosting-index.md](docs/research/software-engineering-local-hosting-index.md).
 
 ## Field Mapping
 
