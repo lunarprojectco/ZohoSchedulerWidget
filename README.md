@@ -1,70 +1,82 @@
-# Getting Started with Create React App
+# Zoho Scheduler Widget Fork
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This repository contains a React scheduler board for Zoho CRM / Zoho Creator booking records. It also now includes the first Project Lunar repository skeleton for AppSheet, technician mobile, integrations, services, agents, and governance documentation.
 
-## Available Scripts
+## Current Widget Scope
 
-In the project directory, you can run:
+- Timeline view grouped by service expert.
+- Status filtering with `status-se` as the primary status field alias.
+- Record inspector for the selected booking.
+- Demo data when no backend proxy is configured.
+- Proxy-based loading for real Zoho data.
+- Standard Create React App layout under `src/` and `public/`.
 
-### `npm start`
+The browser app does not store or send Zoho OAuth tokens directly. Use a backend/proxy endpoint for live Zoho API calls and expose only the scheduler records needed by the widget.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Repository Skeleton
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- `apps/`: AppSheet MVP, future technician field app, scheduler-widget packaging notes.
+- `services/`: scheduler proxy and webhook worker placeholders.
+- `integrations/`: Zoho and payment adapter placeholders.
+- `packages/ui/`: future shared UI/design-system package.
+- `agents/`: future AI agent registry and governance.
+- `knowledge/`: ontology and prompt governance skeleton.
+- `docs/`: governance, mobile plan, architecture, SOPs, and Zoho Creator workflow docs.
+- `deployment/`: local and future hosted deployment notes.
 
-### `npm test`
+Canonical plan files:
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- [docs/governance/LUNAR_OPERATING_SYSTEM_MASTER_PLAN.md](docs/governance/LUNAR_OPERATING_SYSTEM_MASTER_PLAN.md)
+- [docs/mobile/APPSHEET_INTERNAL_MOBILE_APP_PLAN.md](docs/mobile/APPSHEET_INTERNAL_MOBILE_APP_PLAN.md)
+- [docs/zoho-creator-status-se-workflow.md](docs/zoho-creator-status-se-workflow.md)
 
-### `npm run build`
+## Field Mapping
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+The widget normalizes these Zoho fields:
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+| Widget field | Preferred Zoho field | Fallback aliases |
+| --- | --- | --- |
+| Booking ID | `ID` | `id`, `record_id`, `Record_ID` |
+| Title | `Event_Title` | `Event Title`, `Booking Number`, `Deal_Name`, `Subject`, `Name` |
+| Start | `Start_Time` | `Start Time`, `Start_DateTime`, `Start DateTime`, `Start_Date_Time` |
+| End | `End_Time` | `End Time`, `End_DateTime`, `End DateTime`, `End_Date_Time` |
+| Service expert | `Service_Experts` | `Service Experts`, `Service Provider`, `Service_Provider`, `Technician`, `Technicians` |
+| Status | `status-se` | `Status_SE`, `Status_Se`, `status_se`, `Status`, `status` |
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Local Setup
 
-### `npm run eject`
+```powershell
+npm install
+npm start
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Open `http://localhost:3000`.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Live Data
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Create a local `.env` file from `.env.example` and point the widget at a backend endpoint:
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```powershell
+REACT_APP_ZOHO_SCHEDULER_PROXY_URL=http://localhost:8787/zoho/scheduler-records
+```
 
-## Learn More
+The endpoint may return either an array of records or an object shaped like one of these:
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```json
+{ "data": [] }
+{ "records": [] }
+{ "appointments": [] }
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Each record should include the mapped fields listed above.
 
-### Code Splitting
+## Verification
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+```powershell
+npm test -- --watchAll=false --runInBand
+npm run build
+```
 
-### Analyzing the Bundle Size
+## Zoho Creator Workflow
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+See [docs/zoho-creator-status-se-workflow.md](docs/zoho-creator-status-se-workflow.md) for the Creator form/report workflow and the service-expert insertion pattern.
