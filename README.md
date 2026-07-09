@@ -1,6 +1,6 @@
 # Zoho Scheduler Widget Fork
 
-This repository contains a React scheduler board for Zoho CRM / Zoho Creator booking records. It also now includes the first Project Lunar repository skeleton for AppSheet, technician mobile, integrations, services, agents, and governance documentation.
+This repository contains a React scheduler board for Zoho CRM / Zoho Creator booking records. It also includes the first Project Lunar repository skeleton for AppSheet, technician mobile, integrations, services, agents, governance documentation, and research notes.
 
 ## Current Widget Scope
 
@@ -21,7 +21,7 @@ The browser app does not store or send Zoho OAuth tokens directly. Use a backend
 - `packages/ui/`: future shared UI/design-system package.
 - `agents/`: future AI agent registry and governance.
 - `knowledge/`: ontology and prompt governance skeleton.
-- `docs/`: governance, mobile plan, architecture, SOPs, and Zoho Creator workflow docs.
+- `docs/`: governance, mobile plan, architecture, SOPs, research, and Zoho Creator workflow docs.
 - `deployment/`: local and future hosted deployment notes.
 
 Canonical plan files:
@@ -29,6 +29,12 @@ Canonical plan files:
 - [docs/governance/LUNAR_OPERATING_SYSTEM_MASTER_PLAN.md](docs/governance/LUNAR_OPERATING_SYSTEM_MASTER_PLAN.md)
 - [docs/mobile/APPSHEET_INTERNAL_MOBILE_APP_PLAN.md](docs/mobile/APPSHEET_INTERNAL_MOBILE_APP_PLAN.md)
 - [docs/zoho-creator-status-se-workflow.md](docs/zoho-creator-status-se-workflow.md)
+- [docs/software-development-audit.md](docs/software-development-audit.md)
+- [docs/research/build-your-own-x-fold-in.md](docs/research/build-your-own-x-fold-in.md)
+
+## Folded-In Reference
+
+The `build-your-own-x` repository is being used as a software-engineering reference for categories that matter here, especially web servers, Docker, command-line tools, databases, Git, Shell, and operating systems. The reference is documented in [docs/research/build-your-own-x-fold-in.md](docs/research/build-your-own-x-fold-in.md).
 
 ## Field Mapping
 
